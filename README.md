@@ -41,6 +41,10 @@ links to maintain. Sections become click-to-open dropdowns.
 
 ## Note on Zola 0.23+
 
+This site **requires Zola 0.23 or newer** (Tera v2). Older versions — including
+the one in Ubuntu's apt repository — fail to parse the templates with errors
+about macros or unexpected tags.
+
 The old "shortcodes" feature was removed in Zola 0.23. This site uses Tera v2
 **components** instead: defined in `templates/components.html`, called from
 Markdown as `{% <feature title="…"> %} … {% </feature> %}`.
