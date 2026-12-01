@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+    <meta
+      name="description"
+      content="{% block description %}{{ config.description }}{% endblock description %}"
+    />
+    <link rel="icon" type="image/png" href="/assets/img/icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    {% block content %}{% endblock content %}
+
+    <footer class="footer">
+      <a href="/privacy.html">Privacy Policy</a>
+      <p>
+        &copy; Patrick Coffey {{ now() | date(format="%Y") }}.
+        <a
+          href="https://github.com/PatrickTCB/JellyJams-Zola/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >MIT licensed</a
+        >.
+      </p>
+    </footer>
+  </body>
+</html>

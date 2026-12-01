@@ -1,0 +1,62 @@
+{# Reusable pieces called from content/_index.md (Zola 0.23 / Tera v2 components). #}
+
+{% component feature(title) %}
+<article class="card">
+  <h3>{{ title }}</h3>
+  {{ body | markdown | safe }}
+</article>
+{% endcomponent feature %}
+
+{% component showcase(image, alt) %}
+<section class="showcase">
+  <img src="{{ image }}" alt="{{ alt }}" loading="lazy" />
+  <div class="showcase-text">{{ body | markdown | safe }}</div>
+</section>
+{% endcomponent showcase %}
+
+{# Recursive link tree of every page/section under the given section. #}
+{% component page_tree(section) %}
+<ul class="page-tree">
+  {% for p in section.pages %}
+  <li><a href="{{ p.permalink }}">{{ p.title }}</a></li>
+  {% endfor %}
+  {% for sub_path in section.subsections %}
+  {% set sub = get_section(path=sub_path) %}
+  <li>
+    <a href="{{ sub.permalink }}">{{ sub.title }}</a>
+    {{ <page_tree section={sub} /> }}
+  </li>
+  {% endfor %}
+</ul>
+{% endcomponent page_tree %}
+
+{# Horizontal top-bar nav: top-level pages as links, sections as dropdowns. #}
+{% component page_nav(section) %}
+<ul class="nav-list">
+  {% for p in section.pages %}
+  <li><a href="{{ p.permalink }}">{{ p.title }}</a></li>
+  {% endfor %}
+  {% for sub_path in section.subsections %}
+  {% set sub = get_section(path=sub_path) %}
+  <li>
+    <details class="nav-group">
+      <summary>{{ sub.title }}</summary>
+      <div class="nav-drop">{{ <page_tree section={sub} /> }}</div>
+    </details>
+  </li>
+  {% endfor %}
+</ul>
+{% endcomponent page_nav %}
+
+{# "← parent" link for page.html / section.html; falls back to home at top level. #}
+{% component crumb(ancestors, @config) %}
+{% set parent_path = ancestors | last %}
+<nav class="page-top">
+  {% if parent_path == "_index.md" %}
+  <a href="/">← {{ config.title }}</a>
+  {% else %}
+  {% set parent = get_section(path=parent_path) %}
+  <a href="{{ parent.permalink }}">← {{ parent.title }}</a>
+  {% endif %}
+</nav>
+{% endcomponent crumb %}

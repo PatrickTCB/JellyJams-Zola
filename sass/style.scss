@@ -1,0 +1,592 @@
+// Jelly Jams — palette pulled from the app icon:
+// pink cassette, maroon gradient, cream label.
+// Dark by default; light theme follows the visitor's OS preference.
+
+:root {
+  color-scheme: dark;
+  --bg: #241019;
+  --bg-glow: #3a1626;
+  --panel: rgba(255, 255, 255, 0.04);
+  --border: rgba(232, 85, 143, 0.25);
+  --text: #e9d7d0;
+  --heading: #f2e3c2;
+  --accent: #f06e9c;
+  --muted: #bd9aa8;
+  --shadow: rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #faf1e4;
+    --bg-glow: #f6e3d0;
+    --panel: rgba(255, 255, 255, 0.7);
+    --border: rgba(194, 46, 116, 0.2);
+    --text: #4a2432;
+    --heading: #38121f;
+    --accent: #c22e74;
+    --muted: #7d5a67;
+    --shadow: rgba(74, 36, 50, 0.15);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: radial-gradient(
+      ellipse 90% 55% at 50% -10%,
+      var(--bg-glow),
+      transparent
+    ),
+    var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+
+  &:hover {
+    color: var(--heading);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+// Hero ---------------------------------------------------------------------
+
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 3.5rem;
+  text-align: center;
+
+  .app-icon {
+    width: 180px;
+    height: 180px;
+    filter: drop-shadow(0 8px 40px rgba(232, 85, 143, 0.35));
+  }
+
+  h1 {
+    margin: 1.5rem 0 0.25rem;
+    font-size: clamp(2.6rem, 7vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--heading);
+  }
+
+  .tagline {
+    margin: 0 0 1rem;
+    font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .intro {
+    margin: 0 auto 2rem;
+    max-width: 52ch;
+    font-size: 1.05rem;
+    color: var(--muted);
+  }
+
+  .app-store-badge {
+    display: inline-block;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+
+    img {
+      display: block;
+      height: 54px;
+      width: auto;
+    }
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+// Feature cards + showcase --------------------------------------------------
+
+.content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.6rem 1.5rem;
+
+  h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  a {
+    overflow-wrap: anywhere;
+  }
+
+  img {
+    max-height: 54px;
+    width: auto;
+  }
+}
+
+.showcase {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+
+  img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .showcase-text {
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.9rem;
+      letter-spacing: -0.01em;
+      color: var(--heading);
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      &:first-of-type {
+        font-size: 1.1rem;
+        color: var(--heading);
+      }
+    }
+  }
+}
+
+// Footer --------------------------------------------------------------------
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 2.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+}
+
+// 404 -----------------------------------------------------------------------
+
+.not-found {
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  text-align: center;
+
+  h1 {
+    margin: 0;
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  p {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+}
+
+// Homepage top bar: brand + automatic pages nav -------------------------------
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+
+  .brand {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--heading);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li > a {
+    font-size: 0.95rem;
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.nav-group {
+  position: relative;
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.95rem;
+    color: var(--muted);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
+
+    &::after {
+      content: " ▾";
+      font-size: 0.7em;
+    }
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  &[open] summary {
+    color: var(--accent);
+  }
+
+  .nav-drop {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    z-index: 10;
+    min-width: 250px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 12px 32px var(--shadow);
+  }
+}
+
+.page-tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  ul {
+    list-style: none;
+    margin: 0.25rem 0 0.25rem 0.45rem;
+    padding-left: 0.9rem;
+    border-left: 1px solid var(--border);
+  }
+
+  li {
+    margin: 0.35rem 0;
+  }
+
+  a {
+    font-size: 0.92rem;
+    color: var(--text);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .nav-group .nav-drop {
+    position: static;
+    min-width: 0;
+    margin-top: 0.5rem;
+    box-shadow: none;
+  }
+}
+
+// Generic content pages -------------------------------------------------------
+
+.page-top {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+
+  a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.page-header {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--heading);
+  }
+
+  .page-date {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+}
+
+.prose {
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 4rem;
+  line-height: 1.7;
+
+  h2 {
+    margin: 2.25rem 0 0.75rem;
+    font-size: 1.45rem;
+    letter-spacing: -0.01em;
+    color: var(--heading);
+  }
+
+  h3 {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.15rem;
+    color: var(--accent);
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 1rem;
+    padding-left: 1.4rem;
+
+    li {
+      margin: 0.25rem 0;
+    }
+  }
+
+  img {
+    max-width: 100%;
+    border-radius: 12px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  blockquote {
+    margin: 1.5rem 0;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+  }
+
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.1em 0.35em;
+  }
+
+  pre {
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    // Keep code slabs on the brand panel even if a theme inlines its own bg.
+    &.giallo {
+      background: var(--panel) !important;
+    }
+
+    code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 0.85rem;
+    }
+  }
+
+  table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0 0 1.25rem;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      color: var(--heading);
+      background: var(--panel);
+    }
+  }
+}
+
+.section-intro {
+  padding-bottom: 2rem;
+}
+
+// Section listing: cards that are whole-card links.
+.card-link {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    color: var(--text);
+  }
+
+  p {
+    color: var(--muted);
+  }
+}
+
+// Giallo (Zola 0.23 syntax highlighting) layout rules.
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+
+.giallo-ln {
+  display: inline-block;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0.4em;
+  min-width: 3ch;
+  text-align: right;
+  opacity: 0.8;
+}
+
+// Small screens ---------------------------------------------------------------
+
+@media (max-width: 860px) {
+  .hero {
+    padding-top: 3.5rem;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

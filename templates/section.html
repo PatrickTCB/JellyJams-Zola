@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+{{ <crumb ancestors={section.ancestors} /> }}
+
+<header class="page-header">
+  <h1>{{ section.title }}</h1>
+</header>
+
+{% if section.content | trim %}
+<div class="prose section-intro">{{ section.content | safe }}</div>
+{% endif %}
+
+<main class="content">
+  {% for p in section.pages %}
+  <a class="card card-link" href="{{ p.permalink }}">
+    <h3>{{ p.title }}</h3>
+    {% if p.description %}
+    <p>{{ p.description }}</p>
+    {% endif %}
+  </a>
+  {% endfor %}
+</main>
+{% endblock content %}

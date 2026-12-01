@@ -1,0 +1,23 @@
+# Jelly Jams website — built with Zola (https://www.getzola.org)
+# Edit prose in content/, styles in sass/, then `zola build` to regenerate dist/.
+
+base_url = "https://jellyjams.coffey.app"
+title = "Jelly Jams"
+description = "A music player for Jellyfin — an open source SwiftUI app for iOS, iPadOS, and macOS."
+
+# Keep the existing deploy flow: Docker copies dist/ into httpd.
+output_dir = "dist"
+
+compile_sass = true
+
+# We ship our own robots.txt from static/, copied verbatim.
+generate_robots_txt = false
+
+[markdown]
+# Open external links in a new tab (with rel="noopener"), like the old site did.
+external_links_target_blank = true
+
+[markdown.highlighting]
+# Token colours for code blocks; light-dark() follows the visitor's OS scheme.
+light_theme = "github-light"
+dark_theme = "github-dark"

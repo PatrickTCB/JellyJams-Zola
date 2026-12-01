@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Help — Jelly Jams</title>
+    <meta
+      name="description"
+      content="Info on setting up and troubleshooting Jelly Jams."
+    />
+    <link rel="icon" type="image/png" href="/assets/img/icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    
+
+
+<nav class="page-top">
+  
+  <a href="/">← Jelly Jams</a>
+  
+</nav>
+
+
+<header class="page-header">
+  <h1>Help</h1>
+  
+</header>
+
+<main class="prose"><h2 id="what-you-need">What you need</h2>
+<p>A <a rel="noopener external" target="_blank" href="https://jellyfin.org/">Jellyfin</a> server with a music library — the app is
+built against the Jellyfin 12 API. Get Jelly Jams on the
+<a rel="noopener external" target="_blank" href="https://apps.apple.com/us/app/jelly-jams-music/id6804514014">App Store</a>
+(iOS, iPadOS, tvOS) or from
+<a rel="noopener external" target="_blank" href="https://github.com/PatrickTCB/JellyJams/releases">GitHub releases</a> (macOS).</p>
+<h2 id="connecting-to-jellyfin">Connecting to Jellyfin</h2>
+<p>Enter your server's address in the app (e.g. <code>http://192.168.1.10:8096</code> or <code>https://jellyfin.example.ca</code>) and
+approve the Quick Connect code it shows you on your Jellyfin server. Quick
+Connect must be enabled there (Dashboard → General). Nothing you enter leaves
+your network.</p>
+<h2 id="the-optional-backend">The optional backend</h2>
+<p>The <a rel="noopener external" target="_blank" href="https://github.com/PatrickTCB/JellyJamsBackend">Jelly Jams Backend</a> adds
+AI mixtapes, Jelly Jams Radio, personal bans, an infinite queue, and lyric
+search. It runs in Docker next to your Jellyfin server; the
+<a rel="noopener external" target="_blank" href="https://github.com/PatrickTCB/JellyJamsBackend#setup">backend README</a> walks
+through setup. Install the Playback Reporting plugin first, and expect the
+initial library analysis to take hours or days.</p>
+<h2 id="connecting-the-backend">Connecting the backend</h2>
+<p>In the app: Settings → <em>Jelly Jams Backend</em>, enter the backend address, save,
+then approve the Quick Connect code on your Jellyfin server. If the app runs
+on a different device than the backend, set <code>REST_IP</code> in the backend's <code>.env</code>
+to your server's LAN IP — by default it only listens on loopback.</p>
+<h2 id="updates">Updates</h2>
+<p>macOS builds update themselves via <a rel="noopener external" target="_blank" href="https://sparkle-project.org/">Sparkle</a>;
+the GitHub release is the cutting edge, the App Store build is a little slower because of the way App Review works. iOS and tvOS update through the App Store.</p>
+<h2 id="something-wrong">Something wrong?</h2>
+<ul>
+<li><strong>App can't reach the backend:</strong> <code>REST_IP</code> is probably still <code>127.0.0.1</code>.</li>
+<li><strong>Registration stuck:</strong> Quick Connect must be enabled on Jellyfin, and
+codes expire after ~10 minutes.</li>
+<li><strong>Nothing smart yet:</strong> AudioMuse analysis and clustering must finish first.</li>
+<li><strong>Songs missing from lyrics search:</strong> The lyrics come from your Jellyfin server, so make sure LrcLib Lyrics plugin is active. After initial activation, it might take time for Jellyfin to get all the lyrics for your library. But once they're in Jellyfin, they'll be indexed by the Jelly Jams Backend.</li>
+</ul>
+<p>More in the
+<a rel="noopener external" target="_blank" href="https://github.com/PatrickTCB/JellyJamsBackend#troubleshooting">backend troubleshooting list</a>;
+app bugs belong in <a rel="noopener external" target="_blank" href="https://github.com/PatrickTCB/JellyJams/issues">GitHub issues</a>.</p>
+</main>
+
+
+    <footer class="footer">
+      <a href="/privacy.html">Privacy Policy</a>
+      <p>
+        &copy; Patrick Coffey 2026.
+        <a
+          href="https://github.com/PatrickTCB/JellyJams-Zola/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >MIT licensed</a
+        >.
+      </p>
+    </footer>
+  </body>
+</html>

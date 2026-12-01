@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ section.extra.tagline }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+
+{% block content %}
+<header class="topbar">
+  <a class="brand" href="/">{{ config.title }}</a>
+  {% if section.pages | length > 0 or section.subsections | length > 0 %}
+  <nav class="topnav" aria-label="Pages">
+    {{ <page_nav section={section} /> }}
+  </nav>
+  {% endif %}
+</header>
+
+<header class="hero">
+  <img
+    class="app-icon"
+    src="/assets/img/icon.png"
+    alt="Jelly Jams app icon: a pink cassette tape"
+    width="180"
+    height="180"
+  />
+  <h1>{{ section.title }}</h1>
+  <p class="tagline">{{ section.extra.tagline }}</p>
+  <p class="intro">{{ section.extra.intro }}</p>
+  <a
+    class="app-store-badge"
+    href="{{ section.extra.app_store_url }}"
+    target="_blank"
+    rel="noopener"
+  >
+    <img src="/assets/img/AppStore.png" alt="Download Jelly Jams on the App Store" height="54" />
+  </a>
+</header>
+
+<main class="content">{{ section.content | safe }}</main>
+{% endblock content %}
