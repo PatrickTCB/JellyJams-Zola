@@ -7,6 +7,13 @@
 </article>
 {% endcomponent feature %}
 
+{% component smallFeature(title) %}
+<article class="small-card">
+  <b>{{ title }}</b>
+  {{ body | markdown | safe }}
+</article>
+{% endcomponent smallFeature %}
+
 {% component showcase(image, alt) %}
 <section class="showcase">
   <img src="{{ image }}" alt="{{ alt }}" loading="lazy" />
