@@ -4,6 +4,9 @@
         <loc>https://jellyjams.coffey.app/</loc>
     </url>
     <url>
+        <loc>https://jellyjams.coffey.app/features/</loc>
+    </url>
+    <url>
         <loc>https://jellyjams.coffey.app/help/</loc>
     </url>
 </urlset>
