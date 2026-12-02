@@ -34,7 +34,7 @@ Start an instant mix from any song, album, artist, or playlist!
 {% </smallFeature> %}
 
 {% <smallFeature title="Siri Support" platforms="iOS, iPadOS, tvOS"> %}
-With or without Apple Intelligence / Siri AI you should be able to ask for any song, artist, album, or playlist and get it. You can also choose what the app does in response the generic "Hey Siri, play some music using Jelly Jams" phrase.
+With or without Apple Intelligence / Siri AI you should be able to ask for any song, artist, album, or playlist and get it. You can also choose what the app does in response to the generic "Hey Siri, play some music using Jelly Jams" phrase.
 {% </smallFeature> %}
 
 {% <smallFeature title="CarPlay" platforms="iOS"> %}
@@ -52,7 +52,7 @@ There are some things that I want my music app to do that Jellyfin doesn't do, a
 That's where the Jelly Jams Backend comes in. It leverages the excellent <a href="https://github.com/NeptuneHub/AudioMuse-AI" target="_blank">AudioMuse-AI</a> project to provide some enhancements that bring Jelly Jams + Jellyfin closer to the experience of paid services like Apple Music or Spotify. Without costing you any money or privacy.
 
 {% <smallFeature title="Mixtapes" platforms="macOS, iOS, iPadOS, tvOS"> %}
-Automatically generate playlists, called Mixtapes in the UI, that pull from your recent listens, and some special AudioMuse-AI alchemy in order to build you 10 or so great tapes every day.
+Automatically generate playlists, called Mixtapes in the UI. These pull from your recent listens and some special AudioMuse-AI alchemy in order to build you 10 or so great tapes every day.
 {% </smallFeature> %}
 
 {% <smallFeature title="Server Playlist" platforms="macOS, iOS, iPadOS, tvOS"> %}
