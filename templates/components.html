@@ -7,9 +7,10 @@
 </article>
 {% endcomponent feature %}
 
-{% component smallFeature(title) %}
+{% component smallFeature(title, platforms) %}
 <article class="small-card">
   <b>{{ title }}</b>
+  <p><i>Works on: {{ platforms }}</i></p>
   {{ body | markdown | safe }}
 </article>
 {% endcomponent smallFeature %}
