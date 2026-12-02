@@ -25,7 +25,7 @@ zola build          # regenerate dist/
 ```
 
 `dist/` is committed to git and the Docker image just copies it into httpd,
-so deploying works exactly as before: build, commit, done.
+so deploying works exactly as lazily as possible.
 
 ## Adding pages
 
@@ -42,7 +42,7 @@ links to maintain. Sections become click-to-open dropdowns.
 ## Note on Zola 0.23+
 
 This site **requires Zola 0.23 or newer** (Tera v2). Older versions — including
-the one in Ubuntu's apt repository — fail to parse the templates with errors
+the one in Ubuntu's snap store — fail to parse the templates with errors
 about macros or unexpected tags.
 
 The old "shortcodes" feature was removed in Zola 0.23. This site uses Tera v2
