@@ -3,7 +3,7 @@
 
 base_url = "https://jellyjams.coffey.app"
 title = "Jelly Jams"
-description = "A music player for Jellyfin — an open source SwiftUI app for iOS, iPadOS, and macOS."
+description = "A music player for Jellyfin — an open source SwiftUI app for iOS, iPadOS, macOS, and tvOS."
 
 # Keep the existing deploy flow: Docker copies dist/ into httpd.
 output_dir = "dist"

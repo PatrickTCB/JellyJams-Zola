@@ -1,6 +1,6 @@
 +++
 title = "Jelly Jams"
-description = "An Open Source SwiftUI music playing app for iOS, iPadOS, and macOS. There's also an optional backend/side car for automated playlist generation."
+description = "An Open Source SwiftUI music playing app for iOS, iPadOS, macOS, and tvOS. There's also an optional backend/side car for automated playlist generation and a few other features."
 
 [extra]
 tagline = "A music player for Jellyfin"
