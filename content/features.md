@@ -41,7 +41,7 @@ Start an instant mix from any song, album, artist, or playlist!
 
 {% <smallFeature title="Siri Support"> %}
 <p><i>Works on: iOS, iPadOS, tvOS</i></p>
-With our witout Siri AI you should be able to ask for any song, artist, album, or playlist and get it. You can also choose what the app does in response the generic "Hey Siri, play some music using Jelly Jams" phrase.
+With or without Apple Intelligence / Siri AI you should be able to ask for any song, artist, album, or playlist and get it. You can also choose what the app does in response the generic "Hey Siri, play some music using Jelly Jams" phrase.
 {% </smallFeature> %}
 
 {% <smallFeature title="CarPlay"> %}
@@ -51,18 +51,18 @@ Full CarPlay support with easy access to your pins.
 
 {% <smallFeature title="Handoff"> %}
 <p><i>Works on: macOS, iOS, iPadOS</i></p>
-Open the album, artist, or playlist your playing on one device from another.
+Open the album, artist, or playlist you're playing on one device from another.
 {% </smallFeature> %}
 
 ## With the Jelly Jams Backend
 
-There are some things that I want my music app to do that Jellyfin doesn't do, and might actually be a poor fit the project so I can't just submit a pull request to Jellyfin in order to add it. 
+There are some things that I want my music app to do that Jellyfin doesn't do, and might actually be a poor fit for the project so I can't just submit a pull request to Jellyfin in order to add it. 
 
-That's where the Jelly Jams Backend comes in. It leverages the excellent <a href="https://github.com/NeptuneHub/AudioMuse-AI" target="_blank">AudioMuse-AI</a> project to provide some enhancements that bring Jelly Jams + Jellyfin closer to the experience of paid services like Apple Music or Spotify. With costing you any money or privacy.
+That's where the Jelly Jams Backend comes in. It leverages the excellent <a href="https://github.com/NeptuneHub/AudioMuse-AI" target="_blank">AudioMuse-AI</a> project to provide some enhancements that bring Jelly Jams + Jellyfin closer to the experience of paid services like Apple Music or Spotify. Without costing you any money or privacy.
 
 {% <smallFeature title="Mixtapes"> %}
 <p><i>Works on: macOS, iOS, iPadOS, tvOS</i></p>
-Automatically generate playlists, called Mixtapes in the UI, that pull from your favourites, recent listens, and some special AudioMuse-AI alchemy in order to build you 10 or so great tapes every day.
+Automatically generate playlists, called Mixtapes in the UI, that pull from your recent listens, and some special AudioMuse-AI alchemy in order to build you 10 or so great tapes every day.
 {% </smallFeature> %}
 
 {% <smallFeature title="Server Playlist"> %}
@@ -87,7 +87,7 @@ A little custodian script will cache and index all the lyrics on your server so 
 
 {% <smallFeature title="Per User Bans"> %}
 <p><i>Works on: macOS, iOS, iPadOS, tvOS</i></p>
-Because all of the automated mixtapes, queue extensions, and so rely heavily on your recent listens Jelly Jams offers you the option to ban certain songs, albums, or artists from all automated features. Helpful so that you can play music for your kids all day without worrying that this will dominate your mixtapes and queue extensions for weeks.
+Because all of the automated mixtapes, queue extensions, and so on rely heavily on your recent listens Jelly Jams offers you the option to ban certain songs, albums, or artists from all automated features. Helpful so that you can play music for your kids all day without worrying that this will dominate your mixtapes and queue extensions for weeks.
 {% </smallFeature> %}
 -----
 ... and more. Check out the code yourself to see everything that the app and the backend can do.
