@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tech — Jelly Jams</title>
+    <meta
+      name="description"
+      content="Technical information on how Jelly Jams works"
+    />
+    <link rel="icon" type="image/png" href="/assets/img/icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    
+
+
+<nav class="page-top">
+  
+  <a href="/">← Jelly Jams</a>
+  
+</nav>
+
+
+<header class="page-header">
+  <h1>Tech</h1>
+  
+</header>
+
+<main class="prose"><h2 id="technical-details">Technical Details</h2>
+<p>Jelly Jams is an open source app, so if you want to know how anything works you can clone the code and read it. Or you can clone the code and have an LLM help you read it.</p>
+<p>While building this app, I have benefitted a lot from reading solved issues in other Jellyfin music apps. Popular apps have lots of good discussion in their closed issues, even ones they didn't accept or fix. My app is not currently popular, but I still think that some of the things it does might be interesting ideas for other devs to borrow. If my app does something that you want to borrow and put in your app, I hope this page helps you in that regard.</p>
+<h2 id="jelly-jams-remote">Jelly Jams Remote</h2>
+<p>This is the feature I'm most proud of. I spent months trying to build this using <a rel="noopener external" target="_blank" href="https://kafka.apache.org">Kafka</a>, my <a rel="noopener external" target="_blank" href="https://github.com/PatrickTCB/JellyJamsBackend">Jelly Jams Backend</a>, and the <a rel="noopener external" target="_blank" href="https://jellyfin.org/docs/general/server/notifications/">Jellyfin Webhook</a>. I think that it is possible to do this using that tech stack, but I really felt like I was asking a lot of my users to get it setup. Plus, it didn't work out of the box and my goal is to limit how many features require my optional self hosted backend.</p>
+<p>When I read <a rel="noopener external" target="_blank" href="https://www.caseyliss.com/2026/12/1/callsheet-2026-9">the release notes for one of my favourite apps</a> I saw how the same idea was absolutely perfect for Jelly Jams; a Bonjour service.</p>
+<p><a rel="noopener external" target="_blank" href="https://developer.apple.com/bonjour/">Bonjour</a> is a zero config service discovery system on all the Apple Platforms with Jelly Jams.</p>
+<p>When signed into a Jellyfin server your app will advertise a <code>_jellyjams._tcp</code> service over Bonjour. This service TXT record contains, among other things; a fingerprint, device class, user specified device name, and listening session id. The fingerprint is just an md5sum of the user's id and the server's id they're using to connect to Jellyfin. This fingerprint's job is to be used by clients as a filter so that they only find other clients signed into the same server with the same user.</p>
+<p>The service itself offers 3 endpoints:</p>
+<h3 id="get-session"><code>GET /session</code></h3>
+<p>This API allows clients to poll in order to get information on what's currently playing</p>
+<h3 id="post-control"><code>POST /control</code></h3>
+<p>This API accepts playback management commands like play, pause, queue management, etc.</p>
+<h3 id="post-takeover"><code>POST /takeover</code></h3>
+<p>This is the API a controlling client uses when it wants to takeover a session. The API responds with all the relevant details on the current playback state and then pauses music on the device that received this request.</p>
+<p>These 3 APIs offer everything I need for the control surface.</p>
+<h3 id="security-authentication">Security / Authentication</h3>
+<p>Bonjour services are LAN and HTTP only, and generally unauthenticated. However, I want to be a little careful with user's Jellyfin tokens. The threat model is some malicious Android TV or something scanning your network for clear text credentials. To that end, the Jelly Jams app uses symmetric encryption with a pre shared key in the app bundle. That means the protection offered here is against anything on your network that is malicious, but also lazy. A dedicated attacker dead set on getting your Jellyfin token won't be stopped by this. If you're in such an environment, just deny Jelly Jams access to the local network and you're all set.</p>
+<h2 id="siri-support">Siri Support</h2>
+<p>This is surprisingly hard. I haven't done the fancy iOS 27.3 stuff yet, so maybe lots of this discussion will be out of date soon. But I am pretty happy with how Siri works now.</p>
+<p>If you look at in <code>JellyJams/Siri</code> you'll see a lot of stuff there. I've basically created 3 different ways for Siri to get at the apps functionality, because I want any device running iOS 27 to be able to access this stuff whether or not it has the new Siri.</p>
+<p>To me, what really makes Jelly Jams feel like a default music app is what phrases get you into the app. In <code>JellyJamsShortcuts</code> I tried to put a bunch of examples because supposedly if you've got the new LLM powered Siri then it can generalize from them. On my test devices (iPhone SE 2 &amp; iPhone 14) on my real phone (iPhone Duo), and on my HomePod Minis (gen 1), Siri is pretty eager to use Apple Music for any phrase other than the exact ones I've registered here. But, I'm in Germany so it could just be one of the things Apple does to punish EU users for daring to have tech regulations.</p>
+<p>That said, these all work. And once I'm using "Play some music using Jelly Jams" a few times on a given device then I can drop the "using Jelly Jams" part and it still uses Jelly Jams. My iPhone Duo is, at the time of writing, about 2 weeks old and it seems to know that Jelly Jams is my music app of choice.</p>
+<p>One very hard thing, is actually making Siri parse the words you're saying. Getting it to know the difference between the song 'Stand by Me' and the song 'Stand' by the band 'Me' was tricky for me. But it still sometimes falls back to lyrics search.</p>
+<p>Expect lots of movement in this whole stack. Not just as I adopt iOS 27.3 Siri stuff, but in general as I add more phrases, funnels, and other attempts to get Siri to better understand what I want.</p>
+<h2 id="lyrics-search">Lyrics Search</h2>
+<p>This is part of the <a rel="noopener external" target="_blank" href="https://github.com/PatrickTCB/JellyJamsBackend">Jelly Jams Backend</a>. As long as you've got a Jellyfin lyrics plugin or somehow added lyrics to you Jellyfin music, then this will let you search it.</p>
+<p>There's a python script in the <code>custodian</code> container that just takes the first registered backend user's credentials, and then looks up the lyrics for every single song in your library one at a time.</p>
+<p>What I like about this solution, is how lazy it is. I use <code>sqlcipher3</code> to keep your sqlite3 db safe, but the downside there is that every open/close of the db is a bit slower than it otherwise would be. Normally that doesn't matter, but in the case of populating the lyrics cache I know I'm about to do hundreds or maybe even thousands of queries. So I made the <code>batchJob</code> function in <code>db.py</code> and use it in the laziest way possible. I always assume the lyrics I get back from Jellyfin are newer and better than what' stored. So for every song with lyrics, what's currently there gets added and anything that was already there for that song id gets deleted.</p>
+<p>Because I batch deletes and then inserts there is a chance that some song is missing when you search, but the odds are very very low and I have tried hard to run into this in the real world and never managed.</p>
+<h2 id="custom-jobs">Custom-Jobs</h2>
+<p>I want people running the Jelly Jams Backend to feel like it's <em>their</em> backend for <em>their</em> server. So this folder lets you do whatever fancy playlist /library management you want without having to re-invent any part of the Jelly Jams Backend that you'd like to leverage.</p>
+<p>My ideal Jelly Jams Backend user would see what functions I ship with the service, get inspired and add two or three of their own jobs which leverage the <code>lib</code> files in the container so that with ~50 lines of python they bring some feature from their favourite paid music service to Jellyfin and Jelly Jams.</p>
+</main>
+
+
+    <footer class="footer">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="https://www.getzola.org" target="_blank">Built with Zola</a><br />
+      <a href="https://github.com/PatrickTCB/JellyJams-Zola" target="_blank">Source code for this site</a>
+      <p>
+        &copy; Patrick Coffey 2026.
+        <a
+          href="https://github.com/PatrickTCB/JellyJams-Zola/blob/main/LICENSE"
+          target="_blank"
+          rel="noopener"
+          >MIT licensed</a
+        >.
+      </p>
+    </footer>
+  </body>
+</html>
