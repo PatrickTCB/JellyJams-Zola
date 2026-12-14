@@ -5,19 +5,21 @@ description = "Technical information on how Jelly Jams works"
 
 ## Technical Details
 
-Jelly Jams is an open source app, so if you want to know how anything works you can clone the code and read it. Or you can clone the code and have an LLM help you read it.
+Jelly Jams is an open source app, so if you want to know how anything works you can clone the repo and read it. Or you can have an LLM help you read it. I use LLM coding agents when developing Jelly Jams, and I let my LLM fill the code with comments because it makes the LLM understand better. This should also apply if you're using an LLM in interrogate the project.
 
-While building this app, I have benefitted a lot from reading solved issues in other Jellyfin music apps. Popular apps have lots of good discussion in their closed issues, even ones they didn't accept or fix. My app is not currently popular, but I still think that some of the things it does might be interesting ideas for other devs to borrow. If my app does something that you want to borrow and put in your app, I hope this page helps you in that regard.
+While building this app, I have benefitted a lot from reading pull requests and solved issues in other Jellyfin music apps. Popular apps have lots of good discussion in their PRs and closed issues, even ones they didn't accept or fix. My app is not currently popular enough for it's GitHub page to have any of this valuable discussion, but I still think that some of the things it does might be interesting ideas for other devs to borrow. If my app does something that you want to borrow and put in your app, I hope this page helps you in that regard.
 
 ## Jelly Jams Remote
 
-This is the feature I'm most proud of. I spent months trying to build this using [Kafka](https://kafka.apache.org), my [Jelly Jams Backend](https://github.com/PatrickTCB/JellyJamsBackend), and the [Jellyfin Webhook](https://jellyfin.org/docs/general/server/notifications/). I think that it is possible to do this using that tech stack, but I really felt like I was asking a lot of my users to get it setup. Plus, it didn't work out of the box and my goal is to limit how many features require my optional self hosted backend. 
+This is the feature I'm most proud of. I spent months trying to build this using [Kafka](https://kafka.apache.org), my [Jelly Jams Backend](https://github.com/PatrickTCB/JellyJamsBackend), and the [Jellyfin Webhook](https://jellyfin.org/docs/general/server/notifications/). It is possible to do a feature exactly like this using that tech stack. And if I were making a cross platform app that's probably the architecture I would have landed on. But I really felt like I was asking a lot of my users to get it setup. Controlling other devices, like Spotify or iTunes Remote does, is too good of a feature to gate behind my backend service and would violate my goal of making the backend purely an optional add-on and not an essential part of the app.
 
-When I read [the release notes for one of my favourite apps](https://www.caseyliss.com/2026/12/1/callsheet-2026-9) I saw how the same idea was absolutely perfect for Jelly Jams; a Bonjour service.
+I also looked into Jellyfin's own [Session](https://api.jellyfin.org/#tag/Session/operation/GetSessions) APIs. They do offer some of the controls that I want, and it has the benefit of letting Jelly Jams control or be controlled by any other Jellyfin client that supports this. But they don't offer all the feature's I loved from Spotify Connect like taking over the playback session. It also had pretty bad latency. 
 
-[Bonjour](https://developer.apple.com/bonjour/) is a zero config service discovery system on all the Apple Platforms with Jelly Jams. 
+I think that there's something to using these native Jellyfin APIs though, so I am still investigating what kind of integration I should do there. Expect future versions to at least support basic playback controls via these APIs. Because even though Jelly Jams is, and will always be, a SwiftUI app exclusive to Apple platforms some users may still want to control Jelly Jams from some non-Apple device.
 
-When signed into a Jellyfin server your app will advertise a `_jellyjams._tcp` service over Bonjour. This service TXT record contains, among other things; a fingerprint, device class, user specified device name, and listening session id. The fingerprint is just an md5sum of the user's id and the server's id they're using to connect to Jellyfin. This fingerprint's job is to be used by clients as a filter so that they only find other clients signed into the same server with the same user.
+My inspiration for the Bonjour service as it exists today in version 2.3 came when I read [the release notes for one of my favourite apps](https://www.caseyliss.com/2026/12/1/callsheet-2026-9). Callsheet uses a Bonjour service to see what inFuse is playing on your TV and that seemed perfect to me. It gives me the option to make both the client, and server be in the Jelly Jams app. It's native on all the Apple platforms where I release Jelly Jams and truly zero config. The setup consists entirely of having two devices with Jelly Jams connected to the same account.
+
+When signed into a Jellyfin server Jelly Jams will advertise a `_jellyjams._tcp` service over Bonjour. This service TXT record contains, among other things; a fingerprint, device class, user specified device name, and listening session id. The fingerprint is just an md5sum of the user's id and the server's id they're using to connect to Jellyfin. This fingerprint's job is to be used by clients as a filter so that they only find other clients signed into the same server with the same user.
 
 The service itself offers 3 endpoints:
 
@@ -45,7 +47,7 @@ To me, what really makes Jelly Jams feel like a default music app is what phrase
 
 That said, these all work. And once I'm using "Play some music using Jelly Jams" a few times on a given device then I can drop the "using Jelly Jams" part and it still uses Jelly Jams. My iPhone Duo is, at the time of writing, about 2 weeks old and it seems to know that Jelly Jams is my music app of choice.
 
-One very hard thing, is actually making Siri parse the words you're saying. Getting it to know the difference between the song 'Stand by Me' and the song 'Stand' by the band 'Me' was tricky for me. But it still sometimes falls back to lyrics search.
+One very hard thing, is actually making Siri parse the words you're saying. Getting it to know the difference between the song 'Stand by Me' and the song 'Stand' by the band 'Me' was tricky for me. As of version 2.3, it is capable of searching for the song 'Stand by Me'. But sometimes it still falls back to lyrics search.
 
 Expect lots of movement in this whole stack. Not just as I adopt iOS 27.3 Siri stuff, but in general as I add more phrases, funnels, and other attempts to get Siri to better understand what I want.
 
@@ -61,6 +63,6 @@ Because I batch deletes and then inserts there is a chance that some song is mis
 
 ## Custom-Jobs
 
-I want people running the Jelly Jams Backend to feel like it's *their* backend for *their* server. So this folder lets you do whatever fancy playlist /library management you want without having to re-invent any part of the Jelly Jams Backend that you'd like to leverage.
+I want people running the Jelly Jams Backend to feel like it's *their* backend for *their* server. So this folder lets you do whatever fancy playlist / library management you want without having to re-invent any part of the Jelly Jams Backend that you'd like to leverage.
 
 My ideal Jelly Jams Backend user would see what functions I ship with the service, get inspired and add two or three of their own jobs which leverage the `lib` files in the container so that with ~50 lines of python they bring some feature from their favourite paid music service to Jellyfin and Jelly Jams.
