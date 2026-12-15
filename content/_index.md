@@ -14,8 +14,9 @@ Check out the app source code on GitHub: [github.com/PatrickTCB/JellyJams](https
 Check out the backend's source code on GitHub: [github.com/PatrickTCB/JellyJamsBackend](https://github.com/PatrickTCB/JellyJamsBackend)
 {% </feature> %}
 
-{% <feature title="Available on the App Store"> %}
+{% <feature title="Available on the App Store and AltStore"> %}
 [![Get it on the App Store](/assets/img/AppStore.png)](https://apps.apple.com/us/app/jelly-jams-music/id6804514014)
+[![Get it on AltStore](/assets/img/altstore.png)](altstore-pal://source?url=https://patrick.coffey.app/PALSource.json)
 {% </feature> %}
 
 {% <feature title="Mac App Via GitHub Releases"> %}
