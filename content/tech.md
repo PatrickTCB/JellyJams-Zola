@@ -13,9 +13,9 @@ While building this app, I have benefitted a lot from reading pull requests and 
 
 This is the feature I'm most proud of. I spent months trying to build this using [Kafka](https://kafka.apache.org), my [Jelly Jams Backend](https://github.com/PatrickTCB/JellyJamsBackend), and the [Jellyfin Webhook](https://jellyfin.org/docs/general/server/notifications/). It is possible to do a feature exactly like this using that tech stack. And if I were making a cross platform app that's probably the architecture I would have landed on. But I really felt like I was asking a lot of my users to get it setup. Controlling other devices, like Spotify or iTunes Remote does, is too good of a feature to gate behind my backend service and would violate my goal of making the backend purely an optional add-on and not an essential part of the app.
 
-As of version 2.4, Jelly Jams also supports basic playback controls via Jellyfin's own [Session](https://api.jellyfin.org/#tag/Session/operation/GetSessions) APIs. Depending on your network, you might not have greate performance with these commands because they run via the server instead of device to device. But this is obviously worth it for people looking to automate Jelly Jams via Home Assistant or control their Mac / Apple TV from an Android app like Jellyfin Remote.
+As of version 2.4, Jelly Jams also supports basic playback controls via Jellyfin's own [Session](https://api.jellyfin.org/#tag/Session/operation/GetSessions) APIs. Depending on your network, you might not have great performance with these commands because they run via the server instead of device to device. But this is obviously worth it for people looking to automate Jelly Jams via Home Assistant or control their Mac / Apple TV from an Android app like Jellyfin Remote.
 
-My inspiration for the Bonjour service as it exists today in version 2.3 came when I read [the release notes for one of my favourite apps](https://www.caseyliss.com/2026/12/1/callsheet-2026-9). Callsheet uses a Bonjour service to see what inFuse is playing on your TV and that seemed perfect to me. It gives me the option to make both the client, and server be in the Jelly Jams app. It's native on all the Apple platforms where I release Jelly Jams and truly zero config. The setup consists entirely of having two devices with Jelly Jams connected to the same account.
+My inspiration for the Bonjour service as it exists today came when I read [the release notes for one of my favourite apps](https://www.caseyliss.com/2026/12/1/callsheet-2026-9). Callsheet uses a Bonjour service to see what inFuse is playing on your TV and that seemed perfect to me. It gives me the option to make both the client, and server be in the Jelly Jams app. It's native on all the Apple platforms where I release Jelly Jams and truly zero config. The setup consists entirely of having two devices with Jelly Jams connected to the same account.
 
 When signed into a Jellyfin server Jelly Jams will advertise a `_jellyjams._tcp` service over Bonjour. This service TXT record contains, among other things; a fingerprint, device class, user specified device name, and listening session id. The fingerprint is just an md5sum of the user's id and the server's id they're using to connect to Jellyfin. This fingerprint's job is to be used by clients as a filter so that they only find other clients signed into the same server with the same user.
 
@@ -36,9 +36,9 @@ These 3 APIs offer everything I need for the control surface.
 
 Bonjour services are LAN and HTTP only, and generally unauthenticated. However, I want to be a little careful with user's Jellyfin tokens. The threat model is some malicious Android TV or something scanning your network for clear text credentials. To that end, the Jelly Jams app uses symmetric encryption with a pre shared key in the app bundle. That means the protection offered here is against anything on your network that is malicious, but also lazy. A dedicated attacker dead set on getting your Jellyfin token won't be stopped by this. If you're in such an environment, just deny Jelly Jams access to the local network and you're all set.
 
-## URL Schema
+## URL scheme
 
-In order to make Jelly Jams easier to automate and manage in more ways, I added a URL schema `jellyjams://$serverID/$itemId` with an optional parameter `startplayback=true`.
+In order to make Jelly Jams easier to automate and manage in more ways, I added a URL scheme `jellyjams://$serverID/$itemId` with an optional parameter `startplayback=true`.
 
 When sharing a song, album, artist, whatever in Jelly Jams you can choose between the Jellyfin URL (the default choice) and a Jelly Jams specific url. 
 
@@ -53,7 +53,7 @@ To me, what really makes Jelly Jams feel like a default music app is what phrase
 
 That said, these all work. And once I'm using "Play some music using Jelly Jams" a few times on a given device then I can drop the "using Jelly Jams" part and it still uses Jelly Jams. My iPhone Duo is, at the time of writing, about 2 weeks old and it seems to know that Jelly Jams is my music app of choice.
 
-One very hard thing, is actually making Siri parse the words you're saying. Getting it to know the difference between the song 'Stand by Me' and the song 'Stand' by the band 'Me' was tricky for me. As of version 2.3, it is capable of searching for the song 'Stand by Me'. But sometimes it still falls back to lyrics search.
+One very hard thing, is actually making Siri parse the words you're saying. Getting it to know the difference between the song 'Stand by Me' and the song 'Stand' by the band 'Me' was tricky for me. Now, it is capable of searching for the song 'Stand by Me'. But sometimes it still falls back to lyrics search.
 
 Expect lots of movement in this whole stack. Not just as I adopt iOS 27.3 Siri stuff, but in general as I add more phrases, funnels, and other attempts to get Siri to better understand what I want.
 

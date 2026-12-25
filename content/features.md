@@ -11,7 +11,7 @@ I have three main goals for the app. None of these are currently "done", nor can
 
 ### Be a good app for Apple Platforms
 
-I want Jelly Jams to feel like a good citizen of the platforms. That's why I make sure it offers integrations with Shortcuts, Siri, Air Play, Control Centre, Spotlight, the Share Sheet, and anywhere else I think it makes sense. Ideally, Jelly Jams feels to users like it takes full advantage of everything they're phone, iPad, tv, or computer can do.
+I want Jelly Jams to feel like a good citizen of the platforms. That's why I make sure it offers integrations with Shortcuts, Siri, AirPlay, Control Centre, Spotlight, the Share Sheet, and anywhere else I think it makes sense. Ideally, Jelly Jams feels to users like it takes full advantage of everything their phone, iPad, tv, or computer can do.
 
 ### Be a good Jellyfin app
 
@@ -21,16 +21,16 @@ Jelly Jams is exclusive to Apple platforms (and probably always will be), but Je
 
 The cool thing about software, is that a good idea in one place might be a good idea in a million places. So open source software lets those good ideas flow, and lets users be sure that they have as much control over their destiny as possible.
 
-I have the code on GitHub, using the most permissive license the App Store allows me to use, and I try in this page and in my Tech page to describe the features in a way that readers can understand how to use them or how to implement them in other apps. 
+I have the code on GitHub, using a copy left license, and I try in this page and in my Tech page to describe the features in a way that readers can understand how to use them or how to implement them in other apps. 
 
-In addition to easily taking ideas from Jelly Jams, you should also be able to easily integrate with Jelly Jams. The URL schema, `Sessions` API usage, and the Bonjour Jelly Jams Remote service are all deliberately done in a way that makes it easy for Jelly Jams users or other devs to create integrations in places like Home Assistant, a Jellyfin extension, or in the Jelly Jams Backend.
+In addition to easily taking ideas from Jelly Jams, you should also be able to easily integrate with Jelly Jams. The URL scheme, `Sessions` API usage, and the Bonjour Jelly Jams Remote service are all deliberately done in a way that makes it easy for Jelly Jams users or other devs to create integrations in places like Home Assistant, a Jellyfin extension, or in the Jelly Jams Backend.
 
 ## My Backend Service
 
 While I have an optional backend/sidecar service it is truly optional. All the best features of Jelly Jams work with a normal Jellyfin server right out of the box.
 
 {% <smallFeature title="Jelly Jams Remote" platforms="macOS, iOS, iPadOS, tvOS"> %}
-Use Jelly Jams on one device to control Jelly Jams on any other. AirPlay sends your device audio from one place to another, while Jelly Jams lets you control what's already playing from there. You can even open up controlling Jelly Jams on your device to any Jelly Jams user on your LAN. This is a per device setting, and I use it on my Apple TV where multiple users are installed, but it can be annoying to switch between them. Another Jelly Jams user controlling your device has all the same options you do, other than takeover since I tried that and it felt weird.
+Use Jelly Jams on one device to control Jelly Jams on any other. AirPlay sends your device audio from one place to another, while Jelly Jams lets you control what's already playing from there. You can even open up controlling Jelly Jams on your device to any Jelly Jams user on your LAN (or some other client like a custom Home Assisstant plugin). This is a per device setting, and I use it on my Apple TV where multiple users are installed, but it can be annoying to switch between them. Another Jelly Jams user controlling your device has all the same options you do, other than takeover since I tried that and it felt weird.
 
 It also integrates seamlessly with [Handoff](https://support.apple.com/en-us/102426) so you can be playing music on your iPhone, walk over to your Mac and with one tap the music picks up there right where you left off. You can then use Jelly Jams Remote button to continue controlling the playback session exactly as if it were on your device, but with the audio coming out of your Mac. All while your phone remains available for calls, or any other task that might be annoying to do if you were AirPlaying music out of it.
 
@@ -38,15 +38,15 @@ When you're done listening on your laptop or want to move the session to some ot
 {% </smallFeature> %}
 
 {% <smallFeature title="Jelly Jams Remote and Jellyfin's Remote Control" platforms="macOS, iOS, iPadOS, tvOS"> %}
-Jellyfin has it's own feature for managing remote playback called [`Sessions`](https://api.jellyfin.org/#tag/Session). As of version 2.4 Jelly Jams responds to play/pause/back/forward commands and reports real time info on playback. This allows you to control Jelly Jams from the Jellyfin dashboard, Jellyfin Remote PWA, Finamp, and other apps that use these APIs.
+Jellyfin has its own feature for managing remote playback called [`Sessions`](https://api.jellyfin.org/#tag/Session). As of version 2.4 Jelly Jams responds to play/pause/back/forward commands and reports real time info on playback. This allows you to control Jelly Jams from the Jellyfin dashboard, Jellyfin Remote PWA, Finamp, and other apps that use these APIs.
 {% </smallFeature> %}
 
-{% <smallFeature title="URL Schema and Sharing" platforms="macOS, iOS, iPadOS"> %}
-Sharing can now be done either with Jellyfin URLs or Jelly Jams links which follow the schema `jellyjams://$serverID/$itemId`. For Jelly Jams URLs there's also an optional parameter `startplayback=true` so that you can share a song in a way that starts playback right away. The idea here is to provide more ways for your to automate actions in Jelly Jams.
+{% <smallFeature title="URL scheme and Sharing" platforms="macOS, iOS, iPadOS"> %}
+Sharing can now be done either with Jellyfin URLs or Jelly Jams links which follow the schema `jellyjams://$serverID/$itemId`. For Jelly Jams URLs there's also an optional parameter `startplayback=true` so that you can share a song in a way that starts playback right away. The idea here is to provide more ways for you to automate actions in Jelly Jams.
 
-The URL schema works on mobile and tablets, but the big benefits are (to me) more flexible automation on macOS. The app has always had deep support for shortcuts, but that's not everyone's favourite way to automate apps.
+The URL scheme works on mobile and tablets, but the big benefits are (to me) more flexible automation on macOS. The app has always had deep support for shortcuts, but that's not everyone's favourite way to automate apps.
 
-With the URL schema, you can run "open jellyjams://1234/5678?startplayback=true" over SSH to start playback and then use the Jellyfin `Sessions` APIs to stop it later. And because these IDs are not Jelly Jams specific but instead your Jellyfin server and the item ID, you don't need Jelly Jams to find the item to play, just get the item ID you care about using Jellyfin's excellent REST APIs, and then easily build a Jelly Jams URL that will open your item and start playback for you.
+With the URL scheme, you can run "open jellyjams://1234/5678?startplayback=true" over SSH to start playback and then use the Jellyfin `Sessions` APIs to stop it later. And because these IDs are not Jelly Jams specific but instead your Jellyfin server and the item ID, you don't need Jelly Jams to find the item to play, just get the item ID you care about using Jellyfin's excellent REST APIs, and then easily build a Jelly Jams URL that will open your item and start playback for you.
 {% </smallFeature> %}
 
 {% <smallFeature title="Downloads and Offline Mode" platforms="macOS, iOS, iPadOS"> %}
