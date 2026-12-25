@@ -13,9 +13,7 @@ While building this app, I have benefitted a lot from reading pull requests and 
 
 This is the feature I'm most proud of. I spent months trying to build this using [Kafka](https://kafka.apache.org), my [Jelly Jams Backend](https://github.com/PatrickTCB/JellyJamsBackend), and the [Jellyfin Webhook](https://jellyfin.org/docs/general/server/notifications/). It is possible to do a feature exactly like this using that tech stack. And if I were making a cross platform app that's probably the architecture I would have landed on. But I really felt like I was asking a lot of my users to get it setup. Controlling other devices, like Spotify or iTunes Remote does, is too good of a feature to gate behind my backend service and would violate my goal of making the backend purely an optional add-on and not an essential part of the app.
 
-I also looked into Jellyfin's own [Session](https://api.jellyfin.org/#tag/Session/operation/GetSessions) APIs. They do offer some of the controls that I want, and it has the benefit of letting Jelly Jams control or be controlled by any other Jellyfin client that supports this. But they don't offer all the feature's I loved from Spotify Connect like taking over the playback session. It also had pretty bad latency. 
-
-I think that there's something to using these native Jellyfin APIs though, so I am still investigating what kind of integration I should do there. Expect future versions to at least support basic playback controls via these APIs. Because even though Jelly Jams is, and will always be, a SwiftUI app exclusive to Apple platforms some users may still want to control Jelly Jams from some non-Apple device.
+As of version 2.4, Jelly Jams also supports basic playback controls via Jellyfin's own [Session](https://api.jellyfin.org/#tag/Session/operation/GetSessions) APIs. Depending on your network, you might not have greate performance with these commands because they run via the server instead of device to device. But this is obviously worth it for people looking to automate Jelly Jams via Home Assistant or control their Mac / Apple TV from an Android app like Jellyfin Remote.
 
 My inspiration for the Bonjour service as it exists today in version 2.3 came when I read [the release notes for one of my favourite apps](https://www.caseyliss.com/2026/12/1/callsheet-2026-9). Callsheet uses a Bonjour service to see what inFuse is playing on your TV and that seemed perfect to me. It gives me the option to make both the client, and server be in the Jelly Jams app. It's native on all the Apple platforms where I release Jelly Jams and truly zero config. The setup consists entirely of having two devices with Jelly Jams connected to the same account.
 
@@ -37,6 +35,14 @@ These 3 APIs offer everything I need for the control surface.
 ### Security / Authentication
 
 Bonjour services are LAN and HTTP only, and generally unauthenticated. However, I want to be a little careful with user's Jellyfin tokens. The threat model is some malicious Android TV or something scanning your network for clear text credentials. To that end, the Jelly Jams app uses symmetric encryption with a pre shared key in the app bundle. That means the protection offered here is against anything on your network that is malicious, but also lazy. A dedicated attacker dead set on getting your Jellyfin token won't be stopped by this. If you're in such an environment, just deny Jelly Jams access to the local network and you're all set.
+
+## URL Schema
+
+In order to make Jelly Jams easier to automate and manage in more ways, I added a URL schema `jellyjams://$serverID/$itemId` with an optional parameter `startplayback=true`.
+
+When sharing a song, album, artist, whatever in Jelly Jams you can choose between the Jellyfin URL (the default choice) and a Jelly Jams specific url. 
+
+There's also the optional parameter that starts playback. This gives you the option to run a script on your Mac with something like "open jellyjams://1234/5678?startplayback=true" and then pause the playback later via something like Home Assistant. In theory, you could turn your Mac into a Jelly Jams alarm clock now via cron, similar to the way you've been able to do with your phone/iPad via Shortcuts since v1.
 
 ## Siri Support
 This is surprisingly hard. I haven't done the fancy iOS 27.3 stuff yet, so maybe lots of this discussion will be out of date soon. But I am pretty happy with how Siri works now.
